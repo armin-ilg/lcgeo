@@ -73,9 +73,9 @@
         <constant name="VTXD_support_thickness_disk1" value="3.3*mm"/>  <comment> Area of 1307*cm^2, with a thickness of 6 mm -> 784.2 cm^3. Use proxy volume with reduced thickness according to (VTXD_rmax1^2*pi-VTXD_rmin1^2*pi)*thickness =  784.2 cm^3 (VTXD_rmax1 = 27.5 cm), so 784/pi/(27.5^2-3.56^2) ~ 3.3 mm. Disk support is sandwich of 5% carbonFibre, 90% Rohacell and 5% carbonFibre </comment>
         <constant name="VTXD_support_thickness_disk2" value="2.56*mm"/> <comment> Area of 1331*cm^2, with a thickness of 6 mm -> 798.6 cm^3. Use proxy volume with reduced thickness according to (VTXD_rmax3^2*pi-VTXD_rmin2^2*pi)*thickness =  798.6 cm^3 (VTXD_rmax2 = 32.25 cm), so 798.6/pi/(32.25^2-7^2) ~ 2.56 mm. Disk support is sandwich of 5% carbonFibre, 90% Rohacell and 5% carbonFibre </comment>
         <constant name="VTXD_support_thickness_disk3" value="2.51*mm"/> <comment> Area of 1220*cm^2, with a thickness of 6 mm -> 732 cm^3. Use proxy volume with reduced thickness according to (VTXD_rmax3^2*pi-VTXD_rmin3^2*pi)*thickness =  732 cm^3 (VTXD_rmax3 = 32.25 cm), so 732/pi/(32.5^2-10.5^2) ~ 2.51 mm. Disk support is sandwich of 5% carbonFibre, 90% Rohacell and 5% carbonFibre </comment>
-        <constant name="VTXD_disk1_z" value="307.7*mm + 27.0*mm"/> <comment> Adding 27 mm so that disk support is after disk, to avoid overlaps. FIX when updated vertex disks are available </comment>
-        <constant name="VTXD_disk2_z" value="620.0*mm"/>
-        <constant name="VTXD_disk3_z" value="930.0*mm"/>
+        <constant name="VTXD_disk1_z" value="VTXD_z1+VTXD_zoffset_faceB1/2."/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
+        <constant name="VTXD_disk2_z" value="VTXD_z2+VTXD_zoffset_faceB2/2."/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
+        <constant name="VTXD_disk3_z" value="VTXD_z3+VTXD_zoffset_faceB3/2."/> <comment> Position of support disk is in between the two faces of the corresponding stave. </comment>
         <constant name="VTXD_disk1_rmin" value="VTXD_rmin1+2.0*mm"/> <comment> Adding 2 mm so that disk support is not clashing with vertex envelope (related to fix on VTXD_disk1_z) </comment>
         <constant name="VTXD_disk2_rmin" value="VTXD_rmin2"/>
         <constant name="VTXD_disk3_rmin" value="VTXD_rmin3"/>
@@ -172,15 +172,15 @@
 
             <comment> Here we construct the disks, all disks use the same base stave (VTXDModule) with different numbers of modules and other properties </comment>
             <layer id="0" z="VTXD_z1" dz="VTXD_dz1" rmin="VTXD_rmin1" rmax="VTXD_rmax1+0.3*cm">
-                <comment> Face A </comment>
+                <comment> Disk 1 Face A </comment>
                 <stave nphi="VTXD_disk1_ring1_nModules" nmodules="1" z_offset="0." step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
 
-                <comment> Face B </comment>
+                <comment> Disk 1 Face B </comment>
                 <stave nphi="VTXD_disk1_ring1_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB1" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
             </layer>
 
             <layer id="1" z="VTXD_z2" dz="VTXD_dz2" rmin="VTXD_rmin2" rmax="VTXD_rmax2+0.3*cm">
-                <comment> Face A </comment>
+                <comment> Disk 2 Face A </comment>
                 <stave nphi="VTXD_disk2_ring1_nModules" nmodules="1" z_offset="0" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk2_ring2_nModules" nmodules="1" z_offset="0" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk2_ring3_nModules" nmodules="1" z_offset="0" step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
@@ -193,7 +193,7 @@
                 <stave nphi="VTXD_disk2_ring10_nModules" nmodules="1" z_offset="0" step="0." r="9.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk2_ring11_nModules" nmodules="1" z_offset="0" step="0." r="10.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
             
-                <comment> Face B </comment>
+                <comment> Disk 2 Face B </comment>
                 <stave nphi="VTXD_disk2_ring1_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
                 <stave nphi="VTXD_disk2_ring2_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
                 <stave nphi="VTXD_disk2_ring3_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB2" step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
@@ -208,7 +208,7 @@
             </layer>
 
             <layer id="2" z="VTXD_z3" dz="VTXD_dz3" rmin="VTXD_rmin3" rmax="VTXD_rmax3+0.3*cm">
-                <comment> Face A </comment>
+                <comment> Disk 3 Face A </comment>
                 <stave nphi="VTXD_disk3_ring1_nModules" nmodules="1" z_offset="0" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring2_nModules" nmodules="1" z_offset="0" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring3_nModules" nmodules="1" z_offset="0" step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
@@ -217,8 +217,9 @@
                 <stave nphi="VTXD_disk3_ring6_nModules" nmodules="1" z_offset="0" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring7_nModules" nmodules="1" z_offset="0" step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring8_nModules" nmodules="1" z_offset="0" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
+                <stave nphi="VTXD_disk3_ring9_nModules" nmodules="1" z_offset="0" step="0." r="8.*VTXD_disk_ring_pitch" phi0="VTXD_phi1A" module="VTXDModule"/>
 
-                <comment> Face B </comment>
+                <comment> Disk 3 Face B </comment>
                 <stave nphi="VTXD_disk3_ring1_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="0.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring2_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="1.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring3_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="2.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
@@ -227,6 +228,7 @@
                 <stave nphi="VTXD_disk3_ring6_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="5.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring7_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="6.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
                 <stave nphi="VTXD_disk3_ring8_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="7.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
+                <stave nphi="VTXD_disk3_ring9_nModules" nmodules="1" z_offset="VTXD_zoffset_faceB3" step="0." r="8.*VTXD_disk_ring_pitch" phi0="VTXD_phi1B" module="VTXDModule"/>
             </layer>
         </detector>
 
@@ -237,6 +239,7 @@
                 <shape type="Assembly"/>
             </envelope>
 
+            <comment> Disk 1 support </comment>
             <stave name="VTXD_support_disk1" r="VTXD_disk1_rmin" length="VTXD_support_thickness_disk1">
                 <end_z name="support" r="0.0" length="VTXD_support_thickness_disk1/2.">
                     <component thickness="VTXD_rmax1-VTXD_disk1_rmin" width="2.*pi*VTXD_disk1_rmin" length="0.05*VTXD_support_thickness_disk1" isCurved="true" vis="VTXDiskSupportVis" material="CarbonFiberVtx" side="+1" dz="-VTXD_support_thickness_disk1+0."/>
@@ -245,9 +248,35 @@
                 </end_z>
             </stave>
 
-            <comment> Disk supports for layer 1 </comment>
+            <comment> Disk 2 support </comment>
+            <stave name="VTXD_support_disk2" r="VTXD_disk2_rmin" length="VTXD_support_thickness_disk2">
+                <end_z name="support" r="0.0" length="VTXD_support_thickness_disk2/2.">
+                    <component thickness="VTXD_rmax2-VTXD_disk2_rmin" width="2.*pi*VTXD_disk2_rmin" length="0.05*VTXD_support_thickness_disk2" isCurved="true" vis="VTXDiskSupportVis" material="CarbonFiberVtx" side="+1" dz="-VTXD_support_thickness_disk2+0."/>
+                    <component thickness="VTXD_rmax2-VTXD_disk2_rmin" width="2.*pi*VTXD_disk2_rmin" length="0.90*VTXD_support_thickness_disk2" isCurved="true" vis="VTXDiskSupportVis" material="RohacellVtx"    side="+1" dz="-VTXD_support_thickness_disk2+0.05*VTXD_support_thickness_disk2"/>
+                    <component thickness="VTXD_rmax2-VTXD_disk2_rmin" width="2.*pi*VTXD_disk2_rmin" length="0.05*VTXD_support_thickness_disk2" isCurved="true" vis="VTXDiskSupportVis" material="CarbonFiberVtx" side="+1" dz="-VTXD_support_thickness_disk2+0.05*VTXD_support_thickness_disk2+0.90*VTXD_support_thickness_disk2"/>
+                </end_z>
+            </stave>
+
+            <comment> Disk 3 support </comment>
+            <stave name="VTXD_support_disk3" r="VTXD_disk3_rmin" length="VTXD_support_thickness_disk3">
+                <end_z name="support" r="0.0" length="VTXD_support_thickness_disk3/2.">
+                    <component thickness="VTXD_rmax3-VTXD_disk3_rmin" width="2.*pi*VTXD_disk3_rmin" length="0.05*VTXD_support_thickness_disk3" isCurved="true" vis="VTXDiskSupportVis" material="CarbonFiberVtx" side="+1" dz="-VTXD_support_thickness_disk3+0."/>
+                    <component thickness="VTXD_rmax3-VTXD_disk3_rmin" width="2.*pi*VTXD_disk3_rmin" length="0.90*VTXD_support_thickness_disk3" isCurved="true" vis="VTXDiskSupportVis" material="RohacellVtx"    side="+1" dz="-VTXD_support_thickness_disk3+0.05*VTXD_support_thickness_disk3"/>
+                    <component thickness="VTXD_rmax3-VTXD_disk3_rmin" width="2.*pi*VTXD_disk3_rmin" length="0.05*VTXD_support_thickness_disk3" isCurved="true" vis="VTXDiskSupportVis" material="CarbonFiberVtx" side="+1" dz="-VTXD_support_thickness_disk3+0.05*VTXD_support_thickness_disk3+0.90*VTXD_support_thickness_disk3"/>
+                </end_z>
+            </stave>
+
+            <comment> Disk 1 support placement </comment>
             <layer nLadders="1" r="VTXD_disk1_rmin" id="0" name="VTXD_support_disk1" nmodules="1" motherVolThickness="VTXD_rmax1-VTXD_disk1_rmin" side="+1" z_offset="+VTXD_disk1_z"/>
             <layer nLadders="1" r="VTXD_disk1_rmin" id="1" name="VTXD_support_disk1" nmodules="1" motherVolThickness="VTXD_rmax1-VTXD_disk1_rmin" side="-1" z_offset="-VTXD_disk1_z"/>
+
+            <comment> Disk 2 support placement </comment>
+            <layer nLadders="1" r="VTXD_disk2_rmin" id="2" name="VTXD_support_disk2" nmodules="1" motherVolThickness="VTXD_rmax2-VTXD_disk2_rmin" side="+1" z_offset="+VTXD_disk2_z"/>
+            <layer nLadders="1" r="VTXD_disk2_rmin" id="3" name="VTXD_support_disk2" nmodules="1" motherVolThickness="VTXD_rmax2-VTXD_disk2_rmin" side="-1" z_offset="-VTXD_disk2_z"/>
+
+            <comment> Disk 3 support placement </comment>
+            <layer nLadders="1" r="VTXD_disk3_rmin" id="4" name="VTXD_support_disk3" nmodules="1" motherVolThickness="VTXD_rmax3-VTXD_disk3_rmin" side="+1" z_offset="+VTXD_disk3_z"/>
+            <layer nLadders="1" r="VTXD_disk3_rmin" id="5" name="VTXD_support_disk3" nmodules="1" motherVolThickness="VTXD_rmax3-VTXD_disk3_rmin" side="-1" z_offset="-VTXD_disk3_z"/>      
         </detector>
     </detectors>
 
